@@ -1,0 +1,25 @@
+services:
+  edreate-rse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ros2-pi-jazzy:latest
+    container_name: ros2-pi-jazzy
+    network_mode: host
+    ipc: host
+    pid: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    working_dir: /workspaces/ros2_ws
+    environment:
+      ROS_DOMAIN_ID: 0
+      ROS_LOCALHOST_ONLY: 0
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - ./:/workspaces/ros2_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev:/dev
+    command: /bin/bash
